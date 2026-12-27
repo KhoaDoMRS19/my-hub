@@ -701,4 +701,1218 @@
       flex: 1;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var
+      color: var(--text);
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .match-count {
+      font-size: 12px;
+      color: var(--hl-text);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .reader-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 18px calc(32px + var(--safe-bottom));
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .reader-note-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .reader-content {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #e4e4e7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .note-link {
+      color: #93c5fd;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .reader-bottom {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 16px calc(12px + var(--safe-bottom));
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Form thêm/sửa */
+    .type-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .type-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .type-tab.active {
+      background: var(--silver);
+      color: #000;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 16px;
+      padding: 12px 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 190px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      border: none;
+      background: var(--silver);
+      color: #000;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .btn-danger-full {
+      width: 100%;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.1);
+      color: var(--danger);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-item.danger {
+      color: var(--danger);
+    }
+
+    .folder-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Toast thông báo */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #27272a;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <section id="auth-screen">
+    <div class="auth-logo-wrap">
+      <img src="icon.png" alt="My Hub" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <svg style="display:none;width:54px;height:54px;" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="mGrad1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="50%" stop-color="#b8c0cc"/>
+            <stop offset="100%" stop-color="#6b7280"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 82V18h16l18 32 18-32h16v64H69V44L50 74 31 44v38z" fill="url(#mGrad1)"/>
+      </svg>
+    </div>
+    <h1 class="auth-title">My Hub</h1>
+    <p class="auth-sub">Kho phim, link yêu thích và ghi chú đồng bộ riêng tư theo Gmail của bạn.</p>
+    <button id="login-btn" class="btn-google">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#000" d="M21.35 11.1h-9.18v2.92h5.27c-.23 1.24-.92 2.29-1.97 3l3.18 2.47c1.86-1.71 2.93-4.24 2.93-7.24 0-.38-.04-.76-.23-1.15zM12.17 22c2.65 0 4.88-.88 6.5-2.38l-3.18-2.47c-.88.59-2 .94-3.32.94-2.55 0-4.71-1.72-5.48-4.04l-3.28 2.53C5.03 19.79 8.34 22 12.17 22zM6.69 14.05A5.95 5.95 0 0 1 6.37 12c0-.71.12-1.4.32-2.05L3.41 7.42A9.97 9.97 0 0 0 2.17 12c0 1.61.39 3.14 1.24 4.58l3.28-2.53zM12.17 5.91c1.44 0 2.74.5 3.76 1.47l2.82-2.82C17.04 2.97 14.81 2 12.17 2 8.34 2 5.03 4.21 3.41 7.42l3.28 2.53c.77-2.32 2.93-4.04 5.48-4.04z"/></svg>
+      Đăng nhập bằng Google
+    </button>
+    <div id="auth-error" class="auth-error"></div>
+  </section>
+
+  <!-- GIAO DIỆN CHÍNH -->
+  <main id="app-screen">
+    <div class="sticky-top">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon">
+            <img src="icon.png" alt="M" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <svg style="display:none;width:22px;height:22px;" viewBox="0 0 100 100">
+              <path d="M16 82V18h16l18 32 18-32h16v64H69V44L50 74 31 44v38z" fill="#e4e4e7"/>
+            </svg>
+          </div>
+          <span class="brand-name">My Hub</span>
+        </div>
+        <button id="avatar-btn" class="avatar-btn" aria-label="Tài khoản"></button>
+      </header>
+
+      <!-- Thanh tìm kiếm Kho / Google -->
+      <div class="search-wrap">
+        <form id="search-form" class="search-box" autocomplete="off">
+          <span class="search-icon" id="search-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input id="search-input" type="search" placeholder="Tìm link, phim, nội dung ghi chú..." enterkeyhint="search" />
+          <button type="button" id="search-clear" class="icon-mini-btn" style="display:none;" aria-label="Xóa">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <div class="mode-switch" role="tablist">
+            <button type="button" class="mode-btn active" data-mode="hub">Kho</button>
+            <button type="button" class="mode-btn" data-mode="google">Google</button>
+          </div>
+        </form>
+        <div id="recent-google-wrap"></div>
+      </div>
+
+      <!-- Thanh thư mục -->
+      <nav id="folder-bar" class="folder-bar"></nav>
+    </div>
+
+    <!-- Danh sách nội dung -->
+    <section class="content-area">
+      <div class="section-meta">
+        <span id="list-label">Tất cả</span>
+        <span id="list-count">0 mục</span>
+      </div>
+      <div id="items-list" class="items-list"></div>
+    </section>
+
+    <button id="fab-add" class="fab" aria-label="Thêm mới">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </main>
+
+  <!-- MÀN HÌNH ĐỌC GHI CHÚ TOÀN MÀN HÌNH -->
+  <div id="reader-modal" class="reader-modal">
+    <div class="reader-top">
+      <button id="reader-close" class="reader-btn">← Quay lại</button>
+      <div style="display:flex;gap:8px;">
+        <button id="reader-toggle-find" class="reader-btn" aria-label="Tìm trong ghi chú">🔍 Tìm</button>
+        <button id="reader-edit" class="reader-btn primary">Sửa</button>
+      </div>
+    </div>
+    <div id="reader-find-bar" class="reader-find-bar" style="display:none;">
+      <input id="reader-find-input" type="search" placeholder="Tìm chữ trong ghi chú này..." />
+      <span id="reader-match-count" class="match-count"></span>
+    </div>
+    <div id="reader-scroll" class="reader-scroll">
+      <h2 id="reader-title" class="reader-note-title"></h2>
+      <div id="reader-meta" class="reader-meta"></div>
+      <div id="reader-content" class="reader-content"></div>
+    </div>
+    <div class="reader-bottom">
+      <button id="reader-copy" class="reader-btn" style="flex:1;justify-content:center;">📋 Sao chép</button>
+      <button id="reader-pin" class="reader-btn" style="flex:1;justify-content:center;">📌 Ghim</button>
+      <button id="reader-delete" class="reader-btn" style="color:var(--danger);">🗑</button>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM / SỬA THẺ -->
+  <div id="editor-modal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="editor-heading" class="sheet-title">Thêm mới</h3>
+        <button id="editor-close" class="icon-mini-btn">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="type-tabs">
+          <button type="button" class="type-tab active" data-type="link">🎬 Link / Phim</button>
+          <button type="button" class="type-tab" data-type="note">📝 Ghi chú</button>
+        </div>
+
+        <form id="editor-form">
+          <div class="field">
+            <label for="f-title">Tiêu đề</label>
+            <input id="f-title" type="text" placeholder="Ví dụ: Phim cuối tuần, Danh sách..." />
+          </div>
+
+          <div class="field" id="f-url-wrap">
+            <label for="f-url">Đường link (URL)</label>
+            <input id="f-url" type="url" inputmode="url" placeholder="https://..." />
+          </div>
+
+          <div class="field" id="f-content-wrap" style="display:none;">
+            <label for="f-content">Nội dung ghi chú</label>
+            <textarea id="f-content" placeholder="Viết hoặc dán ghi chú vào đây..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-folder">Thư mục</label>
+            <select id="f-folder"></select>
+          </div>
+
+          <div class="field">
+            <label for="f-tags">Thẻ gợi nhớ (cách nhau bằng dấu phẩy, tùy chọn)</label>
+            <input id="f-tags" type="text" placeholder="hành động, quan trọng..." />
+          </div>
+
+          <div class="field row-between" style="padding:4px 0 10px;">
+            <label for="f-pinned" style="margin:0;font-size:15px;color:var(--text);">Ghim lên đầu danh sách</label>
+            <input id="f-pinned" type="checkbox" style="width:22px;height:22px;accent-color:#e4e4e7;" />
+          </div>
+
+          <button type="submit" class="btn-primary-full">Lưu lại</button>
+          <button type="button" id="editor-delete" class="btn-danger-full" style="display:none;">Xóa mục này</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QUẢN LÝ THƯ MỤC -->
+  <div id="folder-modal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Thư mục</h3>
+        <button id="folder-close" class="icon-mini-btn">✕</button>
+      </div>
+      <div class="sheet-body">
+        <form id="folder-form" class="field" style="display:flex;gap:8px;">
+          <input id="new-folder-name" type="text" placeholder="Tên thư mục mới..." required />
+          <button type="submit" class="reader-btn primary" style="height:auto;padding:0 18px;">Thêm</button>
+        </form>
+        <div id="folder-manage-list" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TÀI KHOẢN & SAO LƯU -->
+  <div id="menu-modal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="menu-email">Tài khoản</h3>
+        <button id="menu-close" class="icon-mini-btn">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="menu-list">
+          <button id="btn-export" class="menu-item"><span>⬇️ Sao lưu dữ liệu (Export JSON)</span></button>
+          <button id="btn-import" class="menu-item"><span>⬆️ Khôi phục dữ liệu (Import JSON)</span></button>
+          <input id="import-file" type="file" accept="application/json" style="display:none;" />
+          <button id="btn-logout" class="menu-item danger"><span>Đăng xuất</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const USER_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDRQ7rqCicIPbWPJk9hQqWlsR8Hdx3rEgU",
+      authDomain: "my-hub-637c4.firebaseapp.com",
+      projectId: "my-hub-637c4",
+      storageBucket: "my-hub-637c4.firebasestorage.app",
+      messagingSenderId: "1013411570183",
+      appId: "1:1013411570183:web:959deab45b44a07f1740a2",
+      measurementId: "G-QECL3XMNE3"
+    };
+
+    const app = initializeApp(USER_FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    // Trạng thái ứng dụng
+    let currentUser = null;
+    let items = [];
+    let folders = [];
+    let unsubItems = null;
+    let unsubFolders = null;
+
+    let activeFilter = "all";
+    let searchMode = "hub"; // 'hub' | 'google'
+    let searchQuery = "";
+    let readingItemId = null;
+    let editingItemId = null;
+    let editorType = "link";
+    let recentGoogle = JSON.parse(localStorage.getItem("myhub_recent_google") || "[]");
+
+    // DOM
+    const $ = (id) => document.getElementById(id);
+    const authScreen = $("auth-screen");
+    const appScreen = $("app-screen");
+    const authError = $("auth-error");
+    const searchInput = $("search-input");
+    const searchClear = $("search-clear");
+    const recentGoogleWrap = $("recent-google-wrap");
+    const folderBar = $("folder-bar");
+    const itemsList = $("items-list");
+    const listLabel = $("list-label");
+    const listCount = $("list-count");
+
+    // Tiện ích
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(rawText, query) {
+      const safe = escapeHtml(rawText || "");
+      const q = (query || "").trim();
+      if (!q) return safe;
+      const re = new RegExp(escapeRegex(escapeHtml(q)), "gi");
+      return safe.replace(re, '<mark class="hl">$&</mark>');
+    }
+
+    function formatNoteContent(rawText, query) {
+      const text = rawText || "";
+      const urlRegex = /(https?:\/\/[^\s<]+)/gi;
+      const parts = text.split(urlRegex);
+      return parts.map((part) => {
+        if (/^https?:\/\//i.test(part)) {
+          const href = escapeHtml(part);
+          return `<a class="note-link" href="${href}" target="_blank" rel="noopener noreferrer">${highlightText(part, query)}</a>`;
+        }
+        return highlightText(part, query);
+      }).join("");
+    }
+
+    function normalizeUrl(raw = "") {
+      const s = raw.trim();
+      if (!s) return "";
+      return /^https?:\/\//i.test(s) ? s : "https://" + s;
+    }
+
+    function isLikelyUrl(str = "") {
+      return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(str.trim());
+    }
+
+    function getDomain(raw = "") {
+      try {
+        return new URL(normalizeUrl(raw)).hostname.replace(/^www\./, "");
+      } catch {
+        return raw;
+      }
+    }
+
+    function toMillis(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val;
+      if (typeof val.toMillis === "function") return val.toMillis();
+      const parsed = Date.parse(val);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function normalizeItem(id, data) {
+      const url = (data.url || data.link || "").trim();
+      const content = data.content ?? data.note ?? data.description ?? data.text ?? "";
+      const isNote = data.type === "note" || (!url && String(content).trim() !== "");
+      const tags = Array.isArray(data.tags)
+        ? data.tags.map((t) => String(t).trim()).filter(Boolean)
+        : typeof data.tags === "string"
+        ? data.tags.split(",").map((t) => t.trim()).filter(Boolean)
+        : [];
+      return {
+        id,
+        raw: data,
+        type: isNote ? "note" : "link",
+        title: (data.title || data.name || (isNote ? "Ghi chú không tiêu đề" : getDomain(url) || "Liên kết")).trim(),
+        url,
+        content: String(content),
+        folderId: data.folderId || "",
+        tags,
+        pinned: Boolean(data.pinned || data.isPinned),
+        ts: toMillis(data.updatedAt) || toMillis(data.createdAt)
+      };
+    }
+
+    function openExternal(url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function runGoogleSearch(q) {
+      const query = (q || "").trim();
+      if (!query) return;
+      recentGoogle = [query, ...recentGoogle.filter((x) => x !== query)].slice(0, 8);
+      localStorage.setItem("myhub_recent_google", JSON.stringify(recentGoogle));
+      renderRecentGoogle();
+      const target = isLikelyUrl(query)
+        ? normalizeUrl(query)
+        : "https://www.google.com/search?q=" + encodeURIComponent(query);
+      openExternal(target);
+    }
+
+    // Đăng nhập / Đăng xuất
+    $("login-btn").addEventListener("click", async () => {
+      authError.textContent = "";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        authError.textContent = "Đăng nhập chưa thành công: " + (err.code || err.message);
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubItems) { unsubItems(); unsubItems = null; }
+      if (unsubFolders) { unsubFolders(); unsubFolders = null; }
+
+      if (!user) {
+        currentUser = null;
+        items = [];
+        folders = [];
+        authScreen.style.display = "flex";
+        appScreen.style.display = "none";
+        return;
+      }
+
+      currentUser = user;
+      authScreen.style.display = "none";
+      appScreen.style.display = "block";
+      $("menu-email").textContent = user.email || "Tài khoản";
+      const avatarBtn = $("avatar-btn");
+      if (user.photoURL) {
+        avatarBtn.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Avatar" referrerpolicy="no-referrer" />`;
+      } else {
+        avatarBtn.textContent = (user.email || "M")[0].toUpperCase();
+      }
+
+      const foldersCol = collection(db, "users", user.uid, "folders");
+      unsubFolders = onSnapshot(foldersCol, (snap) => {
+        folders = snap.docs
+          .map((d) => ({ id: d.id, name: d.data().name || d.data().title || "Thư mục", ts: toMillis(d.data().createdAt) }))
+          .sort((a, b) => a.ts - b.ts);
+        renderFolders();
+        renderItems();
+      }, (err) => {
+        showToast("Không có quyền truy cập dữ liệu (kiểm tra Rules)");
+        console.error(err);
+      });
+
+      const itemsCol = collection(db, "users", user.uid, "items");
+      unsubItems = onSnapshot(itemsCol, (snap) => {
+        items = snap.docs
+          .map((d) => normalizeItem(d.id, d.data()))
+          .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.ts - a.ts);
+        renderItems();
+        if (readingItemId) {
+          const cur = items.find((x) => x.id === readingItemId);
+          if (cur) renderReaderContent(cur);
+        }
+      }, (err) => {
+        showToast("Không thể tải dữ liệu từ Firebase");
+        console.error(err);
+      });
+    });
+
+    // Tìm kiếm Kho / Google
+    function setSearchMode(mode) {
+      searchMode = mode;
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      searchInput.placeholder = mode === "google"
+        ? "Tìm trên Google hoặc nhập link web..."
+        : "Tìm link, phim, nội dung ghi chú...";
+      renderRecentGoogle();
+      renderItems();
+    }
+
+    function renderRecentGoogle() {
+      if (searchMode !== "google" || recentGoogle.length === 0) {
+        recentGoogleWrap.classList.remove("show");
+        recentGoogleWrap.innerHTML = "";
+        return;
+      }
+      recentGoogleWrap.classList.add("show");
+      recentGoogleWrap.innerHTML = recentGoogle
+        .map((q) => `<button type="button" class="recent-chip" data-q="${escapeHtml(q)}">🔍 ${escapeHtml(q)}</button>`)
+        .join("") + `<button type="button" class="recent-clear" id="clear-recent-btn">Xóa lịch sử</button>`;
+
+      recentGoogleWrap.querySelectorAll(".recent-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          searchInput.value = btn.dataset.q;
+          runGoogleSearch(btn.dataset.q);
+        });
+      });
+      const clr = $("clear-recent-btn");
+      if (clr) {
+        clr.addEventListener("click", () => {
+          recentGoogle = [];
+          localStorage.removeItem("myhub_recent_google");
+          renderRecentGoogle();
+        });
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSearchMode(btn.dataset.mode);
+        searchInput.focus();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClear.style.display = searchQuery ? "inline-flex" : "none";
+      if (searchMode === "hub") renderItems();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClear.style.display = "none";
+      if (searchMode === "hub") renderItems();
+      searchInput.focus();
+    });
+
+    $("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (searchMode === "google") {
+        runGoogleSearch(searchInput.value);
+      } else {
+        searchInput.blur();
+      }
+    });
+
+    // Hiển thị thanh thư mục
+    function renderFolders() {
+      const staticTabs = [
+        { id: "all", label: "Tất cả" },
+        { id: "pinned", label: "📌 Ghim" },
+        { id: "links", label: "🎬 Link / Phim" },
+        { id: "notes", label: "📝 Ghi chú" }
+      ];
+      const allTabs = [
+        ...staticTabs,
+        ...folders.map((f) => ({ id: f.id, label: "📁 " + f.name }))
+      ];
+
+      folderBar.innerHTML = allTabs
+        .map((t) => `<button class="folder-pill ${activeFilter === t.id ? "active" : ""}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`)
+        .join("") + `<button class="folder-pill add-pill" id="open-folder-mgr">+ Thư mục</button>`;
+
+      folderBar.querySelectorAll(".folder-pill[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.id;
+          renderFolders();
+          renderItems();
+        });
+      });
+
+      $("open-folder-mgr").addEventListener("click", openFolderManager);
+    }
+
+    function getFolderName(folderId) {
+      const f = folders.find((x) => x.id === folderId);
+      return f ? f.name : "";
+    }
+
+    // Hiển thị danh sách thẻ
+    function renderItems() {
+      const q = searchMode === "hub" ? searchQuery.trim().toLowerCase() : "";
+
+      let filtered = items.filter((item) => {
+        if (activeFilter === "pinned" && !item.pinned) return false;
+        if (activeFilter === "links" && item.type !== "link") return false;
+        if (activeFilter === "notes" && item.type !== "note") return false;
+        if (!["all", "pinned", "links", "notes"].includes(activeFilter) && item.folderId !== activeFilter) return false;
+
+        if (!q) return true;
+        const haystack = [item.title, item.url, item.content, item.tags.join(" "), getFolderName(item.folderId)]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const labelMap = { all: "Tất cả", pinned: "Đã ghim", links: "Link / Phim", notes: "Ghi chú" };
+      listLabel.textContent = labelMap[activeFilter] || getFolderName(activeFilter) || "Tất cả";
+      listCount.textContent = `${filtered.length} mục`;
+
+      if (filtered.length === 0) {
+        itemsList.innerHTML = `
+          <div class="empty-state">
+            <p>${q ? `Không tìm thấy "${escapeHtml(searchQuery)}" trong kho.` : "Chưa có mục nào ở đây. Bấm nút + bên dưới để thêm mới."}</p>
+            ${q ? `<button class="btn-outline" id="fallback-google">Tìm "${escapeHtml(searchQuery)}" trên Google →</button>` : ""}
+          </div>`;
+        const fb = $("fallback-google");
+        if (fb) fb.addEventListener("click", () => runGoogleSearch(searchQuery));
+        return;
+      }
+
+      itemsList.innerHTML = filtered.map((item) => {
+        const fname = getFolderName(item.folderId);
+        const tagsHtml = item.tags.slice(0, 3).map((t) => `<span class="tag-chip">#${highlightText(t, q)}</span>`).join("");
+
+        if (item.type === "note") {
+          const previewText = item.content.trim() || "(Trống)";
+          return `
+            <article class="card card-note ${item.pinned ? "pinned" : ""}" data-open-note="${item.id}">
+              <div class="note-card-head">
+                <div style="min-width:0;flex:1;">
+                  <div class="note-badge">📝 Ghi chú ${fname ? "· " + escapeHtml(fname) : ""}</div>
+                  <h3 class="card-title">${highlightText(item.title, q)}</h3>
+                </div>
+                <div class="card-actions">
+                  <button class="action-btn ${item.pinned ? "pinned-on" : ""}" data-pin="${item.id}" aria-label="Ghim">${item.pinned ? "📌" : "☆"}</button>
+                  <button class="action-btn" data-edit="${item.id}" aria-label="Sửa">✎</button>
+                </div>
+              </div>
+              <p class="note-preview">${highlightText(previewText, q)}</p>
+              ${tagsHtml ? `<div class="note-card-foot"><div style="display:flex;gap:5px;flex-wrap:wrap;">${tagsHtml}</div></div>` : ""}
+            </article>`;
+        }
+
+        const safeHref = escapeHtml(normalizeUrl(item.url));
+        const domain = getDomain(item.url);
+        return `
+          <article class="card ${item.pinned ? "pinned" : ""}">
+            <div class="card-link-row">
+              <a class="card-link-main" href="${safeHref}" target="_blank" rel="noopener noreferrer">
+                <h3 class="card-title">${highlightText(item.title, q)}</h3>
+                <div class="card-domain-row">
+                  <span class="domain-badge">${highlightText(domain, q)}</span>
+                  ${fname ? `<span>· ${escapeHtml(fname)}</span>` : ""}
+                  ${tagsHtml}
+                </div>
+              </a>
+              <div class="card-actions">
+                <button class="action-btn ${item.pinned ? "pinned-on" : ""}" data-pin="${item.id}" aria-label="Ghim">${item.pinned ? "📌" : "☆"}</button>
+                <button class="action-btn" data-edit="${item.id}" aria-label="Sửa">✎</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      itemsList.querySelectorAll("[data-open-note]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          openReader(el.dataset.openNote);
+        });
+      });
+
+      itemsList.querySelectorAll("[data-pin]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePin(btn.dataset.pin);
+        });
+      });
+
+      itemsList.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEditor(btn.dataset.edit);
+        });
+      });
+    }
+
+    // Màn hình đọc ghi chú
+    function openReader(id) {
+      const item = items.find((x) => x.id === id);
+      if (!item) return;
+      readingItemId = id;
+      $("reader-modal").classList.add("open");
+      document.body.classList.add("modal-open");
+
+      const findBar = $("reader-find-bar");
+      const findInput = $("reader-find-input");
+      if (searchMode === "hub" && searchQuery.trim()) {
+        findBar.style.display = "flex";
+        findInput.value = searchQuery.trim();
+      } else {
+        findBar.style.display = "none";
+        findInput.value = "";
+      }
+      renderReaderContent(item);
+      $("reader-scroll").scrollTop = 0;
+    }
+
+    function renderReaderContent(item) {
+      const q = $("reader-find-input").value.trim();
+      $("reader-title").innerHTML = highlightText(item.title, q);
+      const fname = getFolderName(item.folderId);
+      const metaParts = [];
+      if (fname) metaParts.push(`<span class="tag-chip">📁 ${escapeHtml(fname)}</span>`);
+      item.tags.forEach((t) => metaParts.push(`<span class="tag-chip">#${escapeHtml(t)}</span>`));
+      $("reader-meta").innerHTML = metaParts.join("");
+
+      const bodyEl = $("reader-content");
+      bodyEl.innerHTML = formatNoteContent(item.content || "(Ghi chú trống)", q);
+      $("reader-pin").textContent = item.pinned ? "📌 Đã ghim" : "☆ Ghim";
+
+      const marks = bodyEl.querySelectorAll("mark.hl");
+      $("reader-match-count").textContent = q ? `${marks.length} kết quả` : "";
+      if (q && marks.length > 0) {
+        marks[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function closeReader() {
+      readingItemId = null;
+      $("reader-modal").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    $("reader-close").addEventListener("click", closeReader);
+
+    $("reader-toggle-find").addEventListener("click", () => {
+      const bar = $("reader-find-bar");
+      const isHidden = bar.style.display === "none";
+      bar.style.display = isHidden ? "flex" : "none";
+      if (isHidden) {
+        $("reader-find-input").focus();
+      } else {
+        $("reader-find-input").value = "";
+        const item = items.find((x) => x.id === readingItemId);
+        if (item) renderReaderContent(item);
+      }
+    });
+
+    $("reader-find-input").addEventListener("input", () => {
+      const item = items.find((x) => x.id === readingItemId);
+      if (item) renderReaderContent(item);
+    });
+
+    $("reader-edit").addEventListener("click", () => {
+      const id = readingItemId;
+      closeReader();
+      openEditor(id);
+    });
+
+    $("reader-copy").addEventListener("click", async () => {
+      const item = items.find((x) => x.id === readingItemId);
+      if (!item) return;
+      try {
+        await navigator.clipboard.writeText(item.content || item.title);
+        showToast("Đã sao chép ghi chú");
+      } catch {
+        showToast("Không sao chép tự động được");
+      }
+    });
+
+    $("reader-pin").addEventListener("click", () => {
+      if (readingItemId) togglePin(readingItemId);
+    });
+
+    $("reader-delete").addEventListener("click", async () => {
+      if (!readingItemId) return;
+      if (!confirm("Xóa ghi chú này?")) return;
+      await deleteDoc(doc(db, "users", currentUser.uid, "items", readingItemId));
+      closeReader();
+      showToast("Đã xóa ghi chú");
+    });
+
+    // Thêm / Sửa thẻ
+    function setEditorType(type) {
+      editorType = type;
+      document.querySelectorAll(".type-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.type === type);
+      });
+      $("f-url-wrap").style.display = type === "link" ? "block" : "none";
+      $("f-content-wrap").style.display = type === "note" ? "block" : "none";
+    }
+
+    document.querySelectorAll(".type-tab").forEach((tab) => {
+      tab.addEventListener("click", () => setEditorType(tab.dataset.type));
+    });
+
+    function openEditor(id = null) {
+      editingItemId = id;
+      const folderSelect = $("f-folder");
+      folderSelect.innerHTML = `<option value="">Không có thư mục</option>` +
+        folders.map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)}</option>`).join("");
+
+      if (id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        $("editor-heading").textContent = "Chỉnh sửa";
+        setEditorType(item.type);
+        $("f-title").value = item.title;
+        $("f-url").value = item.url;
+        $("f-content").value = item.content;
+        folderSelect.value = item.folderId || "";
+        $("f-tags").value = item.tags.join(", ");
+        $("f-pinned").checked = item.pinned;
+        $("editor-delete").style.display = "block";
+      } else {
+        $("editor-heading").textContent = "Thêm mới";
+        setEditorType(activeFilter === "notes" ? "note" : "link");
+        $("f-title").value = "";
+        $("f-url").value = "";
+        $("f-content").value = "";
+        folderSelect.value = !["all", "pinned", "links", "notes"].includes(activeFilter) ? activeFilter : "";
+        $("f-tags").value = "";
+        $("f-pinned").checked = false;
+        $("editor-delete").style.display = "none";
+      }
+
+      $("editor-modal").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeEditor() {
+      $("editor-modal").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    $("fab-add").addEventListener("click", () => openEditor(null));
+    $("editor-close").addEventListener("click", closeEditor);
+    $("editor-modal").addEventListener("click", (e) => {
+      if (e.target === $("editor-modal")) closeEditor();
+    });
+
+    $("editor-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const title = $("f-title").value.trim();
+      const url = normalizeUrl($("f-url").value);
+      const content = $("f-content").value;
+      const folderId = $("f-folder").value;
+      const tags = $("f-tags").value.split(",").map((s) => s.trim()).filter(Boolean);
+      const pinned = $("f-pinned").checked;
+
+      if (editorType === "link" && !url) {
+        showToast("Bạn chưa nhập đường link");
+        return;
+      }
+      if (editorType === "note" && !title && !content.trim()) {
+        showToast("Hãy nhập tiêu đề hoặc nội dung ghi chú");
+        return;
+      }
+
+      const payload = {
+        type: editorType,
+        title: title || (editorType === "link" ? getDomain(url) : "Ghi chú không tiêu đề"),
+        url: editorType === "link" ? url : "",
+        content: editorType === "note" ? content : "",
+        folderId,
+        tags,
+        pinned,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (editingItemId) {
+          await updateDoc(doc(db, "users", currentUser.uid, "items", editingItemId), payload);
+          showToast("Đã cập nhật");
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "users", currentUser.uid, "items"), payload);
+          showToast("Đã lưu vào kho");
+        }
+        closeEditor();
+      } catch (err) {
+        showToast("Lỗi khi lưu dữ liệu");
+        console.error(err);
+      }
+    });
+
+    $("editor-delete").addEventListener("click", async () => {
+      if (!editingItemId || !confirm("Xóa mục này vĩnh viễn?")) return;
+      await deleteDoc(doc(db, "users", currentUser.uid, "items", editingItemId));
+      closeEditor();
+      showToast("Đã xóa");
+    });
+
+    async function togglePin(id) {
+      const item = items.find((x) => x.id === id);
+      if (!item || !currentUser) return;
+      await updateDoc(doc(db, "users", currentUser.uid, "items", id), {
+        pinned: !item.pinned,
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    // Quản lý thư mục
+    function openFolderManager() {
+      renderFolderManagerList();
+      $("folder-modal").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeFolderManager() {
+      $("folder-modal").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function renderFolderManagerList() {
+      const list = $("folder-manage-list");
+      if (folders.length === 0) {
+        list.innerHTML = `<p style="color:var(--text-muted);font-size:14px;text-align:center;">Chưa có thư mục riêng nào.</p>`;
+        return;
+      }
+      list.innerHTML = folders.map((f) => `
+        <div class="folder-manage-row">
+          <span style="font-weight:600;">📁 ${escapeHtml(f.name)}</span>
+          <button class="action-btn" style="color:var(--danger);" data-del-folder="${f.id}">🗑</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-del-folder]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const fid = btn.dataset.delFolder;
+          if (!confirm("Xóa thư mục này? (Các link & ghi chú bên trong vẫn được giữ lại ở mục Tất cả)")) return;
+          await deleteDoc(doc(db, "users", currentUser.uid, "folders", fid));
+          if (activeFilter === fid) activeFilter = "all";
+          renderFolderManagerList();
+          showToast("Đã xóa thư mục");
+        });
+      });
+    }
+
+    $("folder-close").addEventListener("click", closeFolderManager);
+    $("folder-modal").addEventListener("click", (e) => {
+      if (e.target === $("folder-modal")) closeFolderManager();
+    });
+
+    $("folder-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("new-folder-name").value.trim();
+      if (!name || !currentUser) return;
+      await addDoc(collection(db, "users", currentUser.uid, "folders"), {
+        name,
+        createdAt: serverTimestamp()
+      });
+      $("new-folder-name").value = "";
+      showToast("Đã tạo thư mục");
+      setTimeout(renderFolderManagerList, 200);
+    });
+
+    // Menu tài khoản (Sao lưu / Khôi phục / Đăng xuất)
+    function openMenu() {
+      $("menu-modal").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+    function closeMenu() {
+      $("menu-modal").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    $("avatar-btn").addEventListener("click", openMenu);
+    $("menu-close").addEventListener("click", closeMenu);
+    $("menu-modal").addEventListener("click", (e) => {
+      if (e.target === $("menu-modal")) closeMenu();
+    });
+
+    $("btn-export").addEventListener("click", () => {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        folders: folders.map(({ id, name }) => ({ id, name })),
+        items: items.map(({ id, type, title, url, content, folderId, tags, pinned }) => ({
+          id, type, title, url, content, folderId, tags, pinned
+        }))
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `my-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      closeMenu();
+      showToast("Đã tải file sao lưu");
+    });
+
+    $("btn-import").addEventListener("click", () => $("import-file").click());
+    $("import-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+      try {
+        const json = JSON.parse(await file.text());
+        const importedFolders = Array.isArray(json.folders) ? json.folders : [];
+        const importedItems = Array.isArray(json.items) ? json.items : (Array.isArray(json) ? json : []);
+        const folderIdMap = {};
+
+        for (const f of importedFolders) {
+          const ref = await addDoc(collection(db, "users", currentUser.uid, "folders"), {
+            name: f.name || "Thư mục",
+            createdAt: serverTimestamp()
+          });
+          if (f.id) folderIdMap[f.id] = ref.id;
+        }
+        for (const it of importedItems) {
+          await addDoc(collection(db, "users", currentUser.uid, "items"), {
+            type: it.type === "note" ? "note" : "link",
+            title: it.title || "Không tiêu đề",
+            url: it.url || "",
+            content: it.content || it.note || "",
+            folderId: folderIdMap[it.folderId] || "",
+            tags: Array.isArray(it.tags) ? it.tags : [],
+            pinned: Boolean(it.pinned),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        closeMenu();
+        showToast(`Đã khôi phục ${importedItems.length} mục`);
+      } catch {
+        showToast("File JSON không hợp lệ");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    $("btn-logout").addEventListener("click", async () => {
+      closeMenu();
+      await signOut(auth);
+    });
+  </script>
+</body>
+</html>
