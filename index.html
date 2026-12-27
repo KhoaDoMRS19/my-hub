@@ -217,7 +217,7 @@
       object-fit: cover;
     }
 
-    /* Thanh tìm kiếm kép: Kho & Google */
+    /* Thanh tìm kiếm kép: Kho & Google (Startpage) */
     .search-wrap {
       padding: 0 16px 12px;
     }
@@ -298,7 +298,7 @@
       color: #000;
     }
 
-    /* Gợi ý tìm kiếm gần đây khi ở chế độ Google */
+    /* Gợi ý tìm kiếm gần đây */
     #recent-google-wrap {
       display: none;
       margin-top: 8px;
@@ -1160,6 +1160,12 @@
     const provider = new GoogleAuthProvider();
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
+    // Nhận diện đang chạy ở chế độ App độc lập trên màn hình chính
+    function isStandalone() {
+      return window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+    }
+
     // Trạng thái ứng dụng
     let currentUser = null;
     let items = [];
@@ -1217,14 +1223,19 @@
       return safe.replace(re, '<mark class="hl">$&</mark>');
     }
 
+    function linkTargetAttr() {
+      return isStandalone() ? "" : ' target="_blank"';
+    }
+
     function formatNoteContent(rawText, query) {
       const text = rawText || "";
       const urlRegex = /(https?:\/\/[^\s<]+)/gi;
       const parts = text.split(urlRegex);
+      const tAttr = linkTargetAttr();
       return parts.map((part) => {
         if (/^https?:\/\//i.test(part)) {
           const href = escapeHtml(part);
-          return `<a class="note-link" href="${href}" target="_blank" rel="noopener noreferrer">${highlightText(part, query)}</a>`;
+          return `<a class="note-link" href="${href}"${tAttr} rel="noopener noreferrer">${highlightText(part, query)}</a>`;
         }
         return highlightText(part, query);
       }).join("");
@@ -1279,26 +1290,32 @@
       };
     }
 
-    function openExternal(url) {
+    // Mở web trong khung Safari nội bộ khi chạy dạng App (không văng ra app ngoài)
+    function openInApp(url) {
+      if (!url) return;
       const a = document.createElement("a");
       a.href = url;
-      a.target = "_blank";
       a.rel = "noopener noreferrer";
+      if (!isStandalone()) {
+        a.target = "_blank";
+      }
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
-    function runGoogleSearch(q) {
+    // Tìm kiếm bằng Startpage (kết quả Google, không bị nhảy sang app Google)
+    function runWebSearch(q) {
       const query = (q || "").trim();
       if (!query) return;
+      searchInput.blur();
       recentGoogle = [query, ...recentGoogle.filter((x) => x !== query)].slice(0, 8);
       localStorage.setItem("myhub_recent_google", JSON.stringify(recentGoogle));
       renderRecentGoogle();
       const target = isLikelyUrl(query)
         ? normalizeUrl(query)
-        : "https://www.google.com/search?q=" + encodeURIComponent(query);
-      openExternal(target);
+        : "https://www.startpage.com/sp/search?query=" + encodeURIComponent(query);
+      openInApp(target);
     }
 
     // Đăng nhập / Đăng xuất
@@ -1370,7 +1387,7 @@
         b.classList.toggle("active", b.dataset.mode === mode);
       });
       searchInput.placeholder = mode === "google"
-        ? "Tìm trên Google hoặc nhập link web..."
+        ? "Tìm Google ngay trong app hoặc nhập link..."
         : "Tìm link, phim, nội dung ghi chú...";
       renderRecentGoogle();
       renderItems();
@@ -1390,7 +1407,7 @@
       recentGoogleWrap.querySelectorAll(".recent-chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           searchInput.value = btn.dataset.q;
-          runGoogleSearch(btn.dataset.q);
+          runWebSearch(btn.dataset.q);
         });
       });
       const clr = $("clear-recent-btn");
@@ -1427,7 +1444,7 @@
     $("search-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (searchMode === "google") {
-        runGoogleSearch(searchInput.value);
+        runWebSearch(searchInput.value);
       } else {
         searchInput.blur();
       }
@@ -1469,6 +1486,7 @@
     // Hiển thị danh sách thẻ
     function renderItems() {
       const q = searchMode === "hub" ? searchQuery.trim().toLowerCase() : "";
+      const tAttr = linkTargetAttr();
 
       let filtered = items.filter((item) => {
         if (activeFilter === "pinned" && !item.pinned) return false;
@@ -1491,10 +1509,10 @@
         itemsList.innerHTML = `
           <div class="empty-state">
             <p>${q ? `Không tìm thấy "${escapeHtml(searchQuery)}" trong kho.` : "Chưa có mục nào ở đây. Bấm nút + bên dưới để thêm mới."}</p>
-            ${q ? `<button class="btn-outline" id="fallback-google">Tìm "${escapeHtml(searchQuery)}" trên Google →</button>` : ""}
+            ${q ? `<button class="btn-outline" id="fallback-google">Tìm "${escapeHtml(searchQuery)}" trên web →</button>` : ""}
           </div>`;
         const fb = $("fallback-google");
-        if (fb) fb.addEventListener("click", () => runGoogleSearch(searchQuery));
+        if (fb) fb.addEventListener("click", () => runWebSearch(searchQuery));
         return;
       }
 
@@ -1526,7 +1544,7 @@
         return `
           <article class="card ${item.pinned ? "pinned" : ""}">
             <div class="card-link-row">
-              <a class="card-link-main" href="${safeHref}" target="_blank" rel="noopener noreferrer">
+              <a class="card-link-main" href="${safeHref}"${tAttr} rel="noopener noreferrer">
                 <h3 class="card-title">${highlightText(item.title, q)}</h3>
                 <div class="card-domain-row">
                   <span class="domain-badge">${highlightText(domain, q)}</span>
